@@ -1,0 +1,237 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * Palette: white 40% + subtle pastel pink 30% + subtle pastel blue 30%.
+ * Cool neutral ink and shadows prevent muddy or brown-looking color mixing.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root block defines the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-deep: var(--pink-deep);
+  --color-blue: var(--blue);
+  --color-blue-soft: var(--blue-soft);
+  --color-blue-deep: var(--blue-deep);
+  --font-display: "Cormorant Garamond", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Jost", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.38 0.018 280);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.38 0.018 280);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.38 0.018 280);
+  --primary: oklch(0.88 0.05 355);
+  --primary-foreground: oklch(0.35 0.025 280);
+  --secondary: oklch(0.975 0.012 232);
+  --secondary-foreground: oklch(0.4 0.025 250);
+  --muted: oklch(0.985 0.003 250);
+  --muted-foreground: oklch(0.54 0.016 280);
+  --accent: oklch(0.96 0.02 355);
+  --accent-foreground: oklch(0.4 0.025 280);
+  --destructive: oklch(0.6 0.16 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.014 270);
+  --input: oklch(0.89 0.018 270);
+  --ring: oklch(0.75 0.055 355);
+  --gold: oklch(0.74 0.1 80);
+  --gold-soft: oklch(0.88 0.05 85);
+  --cream: oklch(0.965 0.02 85);
+  --pink: oklch(0.89 0.045 355);
+  --pink-soft: oklch(0.965 0.018 355);
+  --pink-deep: oklch(0.57 0.085 355);
+  --blue: oklch(0.89 0.04 232);
+  --blue-soft: oklch(0.965 0.016 232);
+  --blue-deep: oklch(0.55 0.075 240);
+  --gradient-balanced: radial-gradient(circle at 12% 20%, var(--pink-soft) 0, transparent 42%), radial-gradient(circle at 88% 78%, var(--blue-soft) 0, transparent 44%), var(--background);
+  --gradient-reveal: linear-gradient(120deg, oklch(0.91 0.04 355), oklch(0.91 0.035 232));
+  --gradient-reveal-ink: linear-gradient(105deg, var(--pink-deep), var(--blue-deep));
+  --gradient-blush: linear-gradient(180deg, oklch(1 0 0), oklch(0.992 0.006 8));
+  --gradient-powder: linear-gradient(180deg, oklch(1 0 0), oklch(0.988 0.009 232));
+  --gradient-soft: linear-gradient(180deg, oklch(1 0 0), oklch(0.97 0.028 12));
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.06 85), oklch(0.72 0.1 78));
+  --shadow-soft: 0 20px 50px -20px oklch(0.55 0.025 260 / 0.2);
+  --chart-1: oklch(0.82 0.085 5); --chart-2: oklch(0.84 0.075 232); --chart-3: oklch(0.74 0.1 80); --chart-4: oklch(0.94 0.04 12); --chart-5: oklch(0.5 0.03 300);
+  --sidebar: oklch(1 0 0); --sidebar-foreground: oklch(0.33 0.03 300); --sidebar-primary: oklch(0.82 0.085 5); --sidebar-primary-foreground: oklch(0.32 0.07 300); --sidebar-accent: oklch(0.962 0.014 15); --sidebar-accent-foreground: oklch(0.33 0.03 300); --sidebar-border: oklch(0.9 0.028 12); --sidebar-ring: oklch(0.72 0.11 8);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+body { font-family: var(--font-sans); }
+@utility bg-balanced { background-image: var(--gradient-balanced); }
+@utility bg-reveal-gradient { background-image: var(--gradient-reveal); }
+@utility bg-blush-gradient { background-image: var(--gradient-blush); }
+@utility bg-powder-gradient { background-image: var(--gradient-powder); }
+@utility bg-soft-gradient { background-image: var(--gradient-soft); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-envelope { box-shadow: 0 34px 75px -20px color-mix(in oklab, var(--blue-deep) 42%, transparent), 0 10px 28px -12px color-mix(in oklab, var(--pink-deep) 34%, transparent); }
+@utility text-reveal-gradient { background-image: var(--gradient-reveal-ink); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Esferas pastel desenfocadas que enmarcan el sobre */
+@keyframes bokeh {
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  33% { transform: translate3d(22px,-30px,0) scale(1.1); }
+  66% { transform: translate3d(-18px,18px,0) scale(.92); }
+}
+@keyframes halo { 0%,100% { opacity: .8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+.bokeh { animation: bokeh ease-in-out infinite; will-change: transform; }
+.env-halo {
+  background:
+    radial-gradient(circle at 34% 46%, color-mix(in oklab, var(--pink) 26%, transparent) 0 28%, transparent 70%),
+    radial-gradient(circle at 66% 54%, color-mix(in oklab, var(--blue) 26%, transparent) 0 28%, transparent 70%);
+  filter: blur(30px);
+  animation: halo 6s ease-in-out infinite;
+}
+
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes drift { 0% { transform: translateY(105vh) rotate(0) ; opacity:0 } 10%{opacity:.9} 100% { transform: translateY(-15vh) rotate(25deg); opacity: 0 } }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.1) } }
+@keyframes pulse-soft { 0%,100% { box-shadow: 0 0 0 0 oklch(0.8 0.09 12 / .5) } 50% { box-shadow: 0 0 0 14px oklch(0.8 0.09 12 / 0) } }
+@keyframes eq { 0%,100% { height: 30% } 50% { height: 100% } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px) } to { opacity: 1; transform: none } }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes bounce-soft { 0%,100% { transform: translateY(0) } 50% { transform: translateY(10px) } }
+@keyframes page-in { from { opacity: 0; transform: translateY(24px) scale(.995) } to { opacity: 1; transform: none } }
+@keyframes sway { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+@utility animate-float { animation: float 6s ease-in-out infinite; }
+@utility animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+@utility animate-pulse-soft { animation: pulse-soft 2.2s ease-out infinite; }
+@utility animate-rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-marquee { animation: marquee 24s linear infinite; }
+@utility animate-spin-slow { animation: spin-slow 16s linear infinite; }
+@utility animate-bounce-soft { animation: bounce-soft 2.2s ease-in-out infinite; }
+@utility animate-page-in { animation: page-in 1.1s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-sway { animation: sway 5s ease-in-out infinite; }
+.drift { animation: drift linear infinite; }
+.eq-bar { animation: eq .9s ease-in-out infinite; }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Sobre reconocible: cuerpo pastel con solapa triangular superior y sello central */
+/* Sin perspective en el contenedor: la carta queda en contexto 2D y el texto sale nítido. */
+.envelope { isolation: isolate; }
+.env-front {
+  border: 1px solid color-mix(in oklab, var(--blue-deep) 24%, white);
+  border-radius: .75rem;
+  background-image:
+    linear-gradient(135deg, color-mix(in oklab, var(--pink) 82%, white) 0%, #fff 46%, color-mix(in oklab, var(--blue) 82%, white) 100%);
+  box-shadow: inset 0 -24px 36px -28px color-mix(in oklab, var(--blue-deep) 45%, transparent);
+}
+.env-flap {
+  backface-visibility: hidden;
+  transition: transform .95s .04s cubic-bezier(.6,0,.3,1);
+}
+.env-flap-left {
+  transform-origin: left top;
+  transform: perspective(1200px) rotateY(0deg);
+  background-image: linear-gradient(to top right,
+    transparent 0 49.3%,
+    color-mix(in oklab, var(--pink-deep) 16%, transparent) 49.9%,
+    color-mix(in oklab, var(--pink) 42%, white) 50.7% 100%);
+}
+.env-flap-right {
+  transform-origin: right top;
+  transform: perspective(1200px) rotateY(0deg);
+  background-image: linear-gradient(to top left,
+    transparent 0 49.3%,
+    color-mix(in oklab, var(--blue-deep) 16%, transparent) 49.9%,
+    color-mix(in oklab, var(--blue) 42%, white) 50.7% 100%);
+}
+.env-open .env-flap-left { transform: perspective(1200px) rotateY(-165deg); z-index: 0; }
+.env-open .env-flap-right { transform: perspective(1200px) rotateY(165deg); z-index: 0; }
+/* La carta sale nítida: sin translateZ ni will-change, y en contexto 2D para no rasterizar borroso. */
+.env-letter {
+  transition: transform 1.05s .18s cubic-bezier(.22,.75,.2,1), box-shadow 1s .18s;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  backface-visibility: visible;
+}
+.env-open .env-letter { transform: translateY(-92%); box-shadow: 0 34px 60px -22px var(--border); }
+.env-seal { transition: opacity .45s, transform .6s cubic-bezier(.4,1.7,.5,1); }
+.env-open .env-seal { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(35deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
