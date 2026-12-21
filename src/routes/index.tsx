@@ -194,6 +194,9 @@ function Index() {
     }
   };
 
+  // Enlace de administrador: solo el panel, sin sobre, música ni invitación.
+  if (admin) return <AdminPanel token={admin} />;
+
   return (
     <main className="bg-balanced relative min-h-screen overflow-x-hidden">
       <MusicPlayer ref={music} visible={opened} />
@@ -421,7 +424,6 @@ function Index() {
                 message=""
                 guestName={guestName}
               />
-              {admin && <AdminPanel token={admin} />}
             </Reveal>
           </section>
 

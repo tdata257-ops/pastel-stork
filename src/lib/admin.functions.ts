@@ -60,3 +60,12 @@ export const generateGuestLinks = createServerFn({ method: "POST" })
       .map((name) => ({ name, path: guestInvitationPath(name, signGuestName(name)) }));
     return { links };
   });
+
+export const getAdminSummary = createServerFn({ method: "POST" })
+  .validator((input: unknown) => tokenInput.parse(input))
+  .handler(async ({ data }) => {
+    const { assertAdminToken } = await import("@/lib/admin.server");
+    assertAdminToken(data.token);
+    const { listRsvps } = await import("@/lib/rsvp-report.server");
+    return { rows: await listRsvps() };
+  });
