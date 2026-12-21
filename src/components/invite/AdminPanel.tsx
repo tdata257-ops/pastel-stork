@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Copy, Download, Link2, Trash2 } from "lucide-react";
+import { Copy, Download, Link2, MessageCircle, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   clearTestWishes,
@@ -76,10 +76,14 @@ export function AdminPanel({ token }: { token: string }) {
     setStatus("Generando links...");
     try {
       const result = await generate({ data: { token, names: list } });
-      setLinks(result.links);
-      setStatus(`${result.links.length} link(s) listos.`);
-    } catch {
-      setStatus("No se pudieron generar los links.");
+      // Los nuevos se suman a la lista; un nombre repetido no se duplica.
+      const merged = [...new Map([...links, ...result.links].map((l) => [l.path, l])).values()];
+      setLinks(merged);
+      setNames("");
+      setStatus(`${merged.length} link(s) en la lista.`);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "";
+      setStatus(`No se pudieron generar los links. ${reason}`);
     }
   };
 
@@ -89,6 +93,18 @@ export function AdminPanel({ token }: { token: string }) {
       setStatus("Link copiado.");
     } catch {
       setStatus("No se pudo copiar el link.");
+    }
+  };
+
+  const handleCopyAll = async () => {
+    const text = links
+      .map((link) => `${link.name}: ${window.location.origin}${link.path}`)
+      .join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus(`${links.length} link(s) copiados.`);
+    } catch {
+      setStatus("No se pudieron copiar los links.");
     }
   };
 
@@ -119,21 +135,59 @@ export function AdminPanel({ token }: { token: string }) {
           <Link2 /> Generar links
         </Button>
         {links.length > 0 && (
-          <ul className="space-y-2">
-            {links.map((link) => (
-              <li key={link.path} className="flex items-center gap-2 text-sm">
-                <span className="min-w-0 flex-1 truncate">{link.name}</span>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="shrink-0 rounded-full"
-                  onClick={() => handleCopy(link.path)}
+          <div className="space-y-3">
+            <div className="flex flex-wrap gap-3">
+              <Button type="button" variant="outline" className="rounded-full" onClick={handleCopyAll}>
+                <Copy /> Copiar todos ({links.length})
+              </Button>
+              <Button type="button" variant="ghost" className="rounded-full" onClick={() => setLinks([])}>
+                Vaciar lista
+              </Button>
+            </div>
+            {/* Alto fijo con scroll propio para que muchos invitados no alarguen la página. */}
+            <ul className="max-h-72 space-y-2 overflow-y-auto overscroll-contain pr-1">
+              {links.map((link) => (
+                <li
+                  key={link.path}
+                  className="flex items-center gap-2 rounded-xl border border-blue-soft p-2 pl-3 text-sm"
                 >
-                  <Copy /> Copiar
-                </Button>
-              </li>
-            ))}
-          </ul>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{link.name}</p>
+                    <a
+                      href={link.path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block truncate text-xs text-blue-deep underline"
+                    >
+                      {window.location.origin + link.path}
+                    </a>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="shrink-0 rounded-full"
+                    aria-label={`Copiar link de ${link.name}`}
+                    title="Copiar"
+                    onClick={() => handleCopy(link.path)}
+                  >
+                    <Copy />
+                  </Button>
+                  <Button asChild variant="outline" size="icon" className="shrink-0 rounded-full">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(`Hola ${link.name}, esta es tu invitación: ${window.location.origin}${link.path}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Enviar a ${link.name} por WhatsApp`}
+                      title="WhatsApp"
+                    >
+                      <MessageCircle />
+                    </a>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
       {status && (
