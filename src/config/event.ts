@@ -30,7 +30,6 @@ export const EVENT = {
   dressCodeTranslation: "(código de vestimenta)",
   outfitHighlight: "Vístete de blanco a tu estilo",
   outfitAlts: [
-    "Vestido blanco de embarazo con corazón en la pancita",
     "Vestido y camisa blanca con zapatillas",
     "Look blanco con jeans para la celebración",
     "Idea de vestimenta blanca",
@@ -62,12 +61,12 @@ export const EVENT = {
   timeLabel: "4:30 p. m.",
   venue: "La iglesia de Jesucristo de los Santos de los Últimos días",
   address: "Av. Lima 476, Villa María del Triunfo 15822",
-  whatsapp: "51934621746", // número con código de país, sin + ni espacios
+  whatsapp: "51918424830", // número con código de país, sin + ni espacios
   // La música de fondo está en src/assets/music-fond.mpeg (MusicPlayer).
   schedule: [
     {
       title: "Recepción de invitados",
-      text: "Deja tu huellita en el árbol y forma parte de este recuerdo tan especial.",
+      text: "Deja tu huellita y forma parte de este recuerdo tan especial.",
       icon: "🎈",
     },
     { title: "Bienvenida y entrada de los papás", text: "", icon: "💗" },

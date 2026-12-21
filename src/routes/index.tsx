@@ -35,7 +35,7 @@ import { AdminPanel } from "@/components/invite/AdminPanel";
 import { FloatingDecor, Reveal, SectionTitle } from "@/components/invite/Decor";
 import { Button } from "@/components/ui/button";
 import yapeLogo from "@/assets/yape-seeklogo.png";
-import dressCode1 from "@/assets/dress-code-1.png";
+import fotoIntro from "@/assets/foto-intro.jpg";
 import dressCodeWhite from "@/assets/dress-code-white.jpg";
 import dressCode2 from "@/assets/dress-code-2.jpeg";
 import dressCode3 from "@/assets/dress-code-3.jpeg";
@@ -87,7 +87,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const OUTFITS = [dressCode1, dressCodeWhite, dressCode2, dressCode3, dressCode4, dressCode5, dressCode6];
+const OUTFITS = [dressCodeWhite, dressCode2, dressCode3, dressCode4, dressCode5, dressCode6];
 const MARQUEE = [
   "¿Niño o niña?",
   "9 de enero de 2027",
@@ -162,6 +162,7 @@ function Index() {
   const [envelopeGone, setEnvelopeGone] = useState(false);
   const [curtain, setCurtain] = useState(false);
   const [curtainOut, setCurtainOut] = useState(false);
+  const [showPhoto, setShowPhoto] = useState(false);
   const [prediction, setPrediction] = useState<"nino" | "nina" | null>(null);
   const [copied, setCopied] = useState(false);
   const music = useRef<MusicHandle>(null);
@@ -180,10 +181,12 @@ function Index() {
 
     // El sobre se desvanece apenas la frase ya cubre la pantalla.
     window.setTimeout(() => setEnvelopeGone(true), 5000);
-    // Tiempo amplio para leer la frase, luego la hoja se arruga y revela el home.
-    window.setTimeout(() => setCurtainOut(true), 7600);
-    // Desmonta la pantalla de la frase.
-    window.setTimeout(() => setCurtain(false), 8800);
+    // Tiempo amplio para leer la frase, luego aparece suavemente la foto.
+    window.setTimeout(() => setShowPhoto(true), 10500);
+    // Después de ver la foto, la hoja se arruga y revela el home.
+    window.setTimeout(() => setCurtainOut(true), 16000);
+    // Desmonta la pantalla de la frase y la foto.
+    window.setTimeout(() => setCurtain(false), 17200);
     try {
       music.current?.start();
     } catch {
@@ -256,7 +259,7 @@ function Index() {
               </span>
             </div>
 
-            <div
+            {/* <div
               className="animate-rise mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-sm"
               style={{ animationDelay: ".6s" }}
             >
@@ -269,7 +272,7 @@ function Index() {
                 <Clock3 className="size-4" strokeWidth={2} />
                 {EVENT.timeLabel}
               </span>
-            </div>
+            </div> */}
           </section>
 
           <Marquee />
@@ -278,10 +281,10 @@ function Index() {
             <Reveal>
               <SectionTitle kicker="Falta muy poco" title="Te esperamos" />
               <div className="mb-6 text-center font-display font-light">
-                <p className="text-3xl leading-tight text-pink-deep sm:text-4xl">
+                <p className="whitespace-nowrap text-[clamp(1.25rem,6.4vw,2.5rem)] leading-tight text-pink-deep">
                   {EVENT.dateLabel}
                 </p>
-                <p className="mt-1 text-xl text-blue-deep sm:text-2xl">{EVENT.timeLabel}</p>
+                <p className="mt-2 text-5xl text-blue-deep sm:text-7xl">{EVENT.timeLabel}</p>
               </div>
               <Countdown />
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -483,7 +486,9 @@ function Index() {
         >
           <div
             className={`flex flex-col items-center gap-1 transition-all duration-[900ms] ease-out sm:gap-2 ${
-              curtainOut ? "scale-110 opacity-0 blur-[14px]" : "scale-100 opacity-100 blur-[0px]"
+              curtainOut || showPhoto
+                ? "scale-110 opacity-0 blur-[14px]"
+                : "scale-100 opacity-100 blur-[0px]"
             }`}
           >
             <p className="font-display text-4xl font-light leading-snug text-foreground sm:text-6xl lg:text-7xl">
@@ -499,12 +504,24 @@ function Index() {
             <p className="text-reveal-gradient font-script not-italic text-5xl leading-[1.05] sm:text-7xl lg:text-8xl">
               &amp;
             </p>
-            <p className="text-reveal-gradient font-script not-italic text-6xl leading-[1.05] sm:text-8xl lg:text-9xl">
+            <p className="text-reveal-gradient -my-4 px-10 py-4 font-script not-italic text-6xl leading-[1.05] sm:text-8xl lg:text-9xl">
               Julián
             </p>
             <p className="mt-2 font-display text-4xl font-light leading-snug text-foreground sm:text-6xl lg:text-7xl">
               está en camino.
             </p>
+          </div>
+          {/* Siempre montada (invisible) para que ya esté cargada cuando le toque aparecer. */}
+          <div
+            className={`absolute inset-0 flex items-center justify-center p-5 transition-all duration-[2000ms] ease-out ${
+              showPhoto && !curtainOut ? "scale-100 opacity-100" : "scale-95 opacity-0"
+            }`}
+          >
+            <img
+              src={fotoIntro}
+              alt={`${EVENT.parents} esperando a su bebé`}
+              className="max-h-full max-w-full rounded-3xl object-contain shadow-soft"
+            />
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import musicFond from "@/assets/music-fond.mpeg";
 
 export type MusicHandle = { start: () => void };
@@ -15,6 +15,22 @@ export const MusicPlayer = forwardRef<MusicHandle, { visible: boolean }>(functio
   };
 
   useImperativeHandle(ref, () => ({ start: play }));
+
+  // La música intenta sonar apenas se abre el link. Si el navegador bloquea el
+  // autoplay con sonido, arranca con el primer toque o tecla del invitado.
+  useEffect(() => {
+    const events = ["pointerdown", "touchend", "keydown"] as const;
+    const stop = () => events.forEach((name) => window.removeEventListener(name, start));
+    const start = () => {
+      const el = audio.current;
+      if (!el) return;
+      el.volume = 0.35;
+      void el.play().then(stop).catch(() => {});
+    };
+    events.forEach((name) => window.addEventListener(name, start));
+    start();
+    return stop;
+  }, []);
 
   const toggle = () => {
     const el = audio.current;
