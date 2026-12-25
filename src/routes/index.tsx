@@ -4,6 +4,7 @@ import {
   Baby,
   CalendarDays,
   Check,
+  ChevronsDown,
   Clapperboard,
   Clock3,
   Cloud,
@@ -25,6 +26,7 @@ import { MusicPlayer, type MusicHandle } from "@/components/invite/MusicPlayer";
 import { Countdown } from "@/components/invite/Countdown";
 import { Rsvp } from "@/components/invite/Rsvp";
 import { ImageCarousel } from "@/components/invite/ImageCarousel";
+import { ScrollHint } from "@/components/invite/ScrollHint";
 import { calendarLinks } from "@/lib/calendar";
 import { ParentsNames } from "@/components/invite/ParentsNames";
 import { Wishes } from "@/components/invite/Wishes";
@@ -87,7 +89,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const OUTFITS = [dressCodeWhite, dressCode2, dressCode3, dressCode4, dressCode5, dressCode6];
+const OUTFITS = [fotoIntro, dressCodeWhite, dressCode2, dressCode3, dressCode4, dressCode5, dressCode6];
 const MARQUEE = [
   "¿Niño o niña?",
   "9 de enero de 2027",
@@ -204,7 +206,7 @@ function Index() {
         <div className="animate-page-in">
           <FloatingDecor />
 
-          <section className="bg-balanced relative z-10 flex min-h-[80svh] flex-col items-center justify-center overflow-hidden px-6 pb-24 pt-14 text-center sm:min-h-[100svh] sm:py-20">
+          <section className="bg-balanced relative z-10 flex min-h-[68svh] flex-col items-center justify-center overflow-hidden px-6 pb-10 pt-14 text-center sm:min-h-[76svh] sm:pb-12 sm:pt-16">
             <Cloud
               className="animate-sway absolute left-[3%] top-[3%] size-10 text-pink-deep/35 sm:size-14"
               strokeWidth={1}
@@ -262,6 +264,24 @@ function Index() {
               </span>
             </div>
 
+            {/* Indicación para quien no sabe que la invitación continúa hacia abajo. */}
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById("cuenta")?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="animate-rise mt-9 flex max-w-xs flex-col items-center text-pink-deep"
+              style={{ animationDelay: ".9s" }}
+            >
+              <span className="text-base font-semibold uppercase tracking-[0.18em]">
+                Desliza hacia abajo
+              </span>
+              <span className="mt-1 text-sm font-light leading-snug text-muted-foreground">
+                Ahí verás la fecha, el cronograma, la ubicación y cómo confirmar tu asistencia
+              </span>
+              <ChevronsDown className="animate-bounce-soft mt-2 size-10" strokeWidth={2} />
+            </button>
+
             {/* <div
               className="animate-rise mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground sm:text-sm"
               style={{ animationDelay: ".6s" }}
@@ -280,14 +300,14 @@ function Index() {
 
           <Marquee />
 
-          <section id="cuenta" className="relative z-10 scroll-mt-10 bg-background px-6 py-12">
+          <section id="cuenta" className="relative z-10 scroll-mt-10 bg-background px-6 pb-12 pt-9">
             <Reveal>
               <SectionTitle kicker="Falta muy poco" title="Te esperamos" />
               <div className="mb-6 text-center font-display font-light">
                 <p className="whitespace-nowrap text-[clamp(1.25rem,6.4vw,2.5rem)] leading-tight text-pink-deep">
                   {EVENT.dateLabel}
                 </p>
-                <p className="mt-2 text-5xl text-blue-deep sm:text-7xl">{EVENT.timeLabel}</p>
+                <p className="mt-2 text-5xl text-blue-deep sm:text-6xl">{EVENT.timeLabel}</p>
               </div>
               <Countdown />
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -467,6 +487,8 @@ function Index() {
           </section>
         </div>
       )}
+
+      {opened && !curtain && <ScrollHint />}
 
       {!envelopeGone && (
         <div

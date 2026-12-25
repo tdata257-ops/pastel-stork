@@ -30,6 +30,7 @@ export const EVENT = {
   dressCodeTranslation: "(código de vestimenta)",
   outfitHighlight: "Vístete de blanco a tu estilo",
   outfitAlts: [
+    "Vestido blanco de embarazo con corazón en la pancita",
     "Vestido y camisa blanca con zapatillas",
     "Look blanco con jeans para la celebración",
     "Idea de vestimenta blanca",
